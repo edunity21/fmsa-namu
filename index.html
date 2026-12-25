@@ -23,11 +23,12 @@ html,body{height:100%;background:#0B0E17;color:#E8ECF4;font-family:system-ui,-ap
 </style>
 </head>
 <body>
-<video id="v" playsinline controls controlslist="nodownload" preload="metadata" poster="poster.jpg" src="namu.mp4?v=20261225"></video>
+<video id="v" playsinline controls controlslist="nodownload" preload="metadata" poster="poster.jpg"></video>
+<script>(function(){var v=document.getElementById("v"),m=innerHeight>innerWidth&&innerWidth<820;v.poster=m?"poster-mobile.jpg":"poster.jpg";v.src=(m?"namu-mobile.mp4":"namu.mp4")+"?v=20261225b"})()</script>
 <div id="start"><b>▶ 영상 보기</b><span>나무 그늘 아래 · 3분 35초 · 소리와 함께 보세요</span></div>
 <div id="end" hidden><button id="again" type="button">↻ 다시 보기</button></div>
 <script>
-/* 영상은 가로 1920×1080 한 가지다. 세로 화면에서는 화면 폭에 맞춰 줄어든다 */
+/* 세로로 든 휴대폰에서는 세로 영상(1080×1920), 그 밖에는 가로 영상(1920×1080)을 튼다 */
 const v = document.getElementById('v'), start = document.getElementById('start'), end = document.getElementById('end');
 start.addEventListener('click', () => { start.hidden = true; v.play(); });
 v.addEventListener('play', () => { start.hidden = true; end.hidden = true; });
